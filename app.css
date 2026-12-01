@@ -522,3 +522,13 @@ main > .back-l{margin-top:14px}
 .rk .th .mby{position:absolute;left:4px;top:4px;box-shadow:0 0 0 2px #fefefe}
 .rchips button .mby{width:18px;height:18px;font-size:10px}
 .rchips button[aria-pressed="true"] .mby{box-shadow:0 0 0 1.5px #fefefe}
+
+/* Итоги: комментарии голосовавших под домом */
+.rk .cms{grid-column:2/-1;display:flex;flex-direction:column;gap:6px;background:var(--tint);border-radius:12px;padding:9px 11px;text-align:left}
+.rk .cm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-size:13.5px;line-height:1.35;color:var(--ink-2);font-weight:500}
+.rk .cm + .cm{padding-top:6px;border-top:1px solid var(--line)}
+.rk .cm b{font-weight:700;color:var(--ink)}
+.rk .cm b .i{margin-right:3px;vertical-align:-2px}
+.rk .cm b.yes .i{color:var(--blue)}
+.rk .cm b.mb .i{color:var(--amber)}
+.rk .cm b.no .i{color:var(--red)}

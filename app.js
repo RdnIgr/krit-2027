@@ -824,6 +824,12 @@ function matchesQuery(h, q) {
   return words.length > 0 && words.every(w => sk.includes(w));
 }
 const byScore = (a, b) => b.t.score - a.t.score || b.t.yes - a.t.yes || a.t.no - b.t.no || b.t.all - a.t.all || a.h.id - b.h.id;
+/* voters' comments under a results item, oldest first; long ones are cut to 3 lines, the full text is on the house page */
+function comments(t) {
+  const cs = t.vs.filter(v => (v.comment || '').trim());
+  if (!cs.length) return '';
+  return `<span class="cms">${cs.map(v => `<span class="cm"><b class="${VOTE[v.vote].k}">${ic(VOTE[v.vote].icon, 's')}${esc(v.user_name.split(' ')[0])}</b> ${esc(v.comment.trim())}</span>`).join('')}</span>`;
+}
 function resultItem({ h, t, wait }, i) {
   const crown = !wait && i === 0 && t.score > 0;
   return `<button type="button" class="rk" data-act="open" data-id="${h.id}">
@@ -833,6 +839,7 @@ function resultItem({ h, t, wait }, i) {
         ${t.all ? `<span class="cnt"><span class="yes">${ic('heart-fill', 's')}${t.yes}</span><span class="mb">${ic('question-bold', 's')}${t.mb}</span><span class="no">${ic('x-bold', 's')}${t.no}</span><span class="sc">${t.score > 0 ? '+' : ''}${t.score}</span></span>` : `<small>Голосов пока нет</small>`}
       </span>
       ${t.all || wait ? `<span class="vs">${t.vs.slice().sort((a, b) => b.vote - a.vote).map(v => `<span class="tag ${VOTE[v.vote].k}">${ic(VOTE[v.vote].icon, 's')}${esc(v.user_name.split(' ')[0])}</span>`).join('')}${(wait || []).map(u => `<span class="tag wait">${ic('question', 's')}${esc(u.name)}</span>`).join('')}</span>` : ''}
+      ${comments(t)}
     </button>`;
 }
 /* Итоги → «Дооценить»: houses with shared interest where somebody on Crete has not voted yet, and who we are waiting for */
